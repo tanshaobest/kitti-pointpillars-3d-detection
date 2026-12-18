@@ -17,8 +17,9 @@
 
 - [x] Day 1：Git / SSH 配置完成
 - [x] 初始仓库骨架
-- [ ] Python / PyTorch 环境检查
-- [ ] KITTI `.bin` 点云读取与 BEV 可视化
+- [x] Python / NumPy / Matplotlib 环境检查
+- [x] KITTI `.bin` 点云读取与 BEV 可视化（高度 / 强度 / 距离）
+- [ ] PyTorch / OpenPCDet 环境（W2 云端）
 
 ## 环境检查
 
@@ -26,7 +27,7 @@
 python tools/check_env.py
 ```
 
-首次运行会显示 Python 版本以及 `numpy`、`matplotlib`、`torch` 等包的安装状态。缺少 PyTorch 时，下一步先安装 CPU 版本或云 GPU 环境即可。
+首次运行会显示 Python 版本以及 `numpy`、`matplotlib`、`torch` 等包的安装状态。本地已完成 Python / NumPy / Matplotlib 检查；PyTorch 与 OpenPCDet 延后到 W2 的云 Linux 环境处理。
 
 ## BEV 可视化
 
@@ -61,4 +62,3 @@ figures/     可视化结果
 ```
 
 数据、权重和大文件不进入 Git；训练环境与数据集路径会在对应周次补充到 README。
-
