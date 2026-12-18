@@ -8,9 +8,9 @@
 - 模型：PointPillars，唯一模型线，不换模型家族。
 - 主指标：Car 3D AP（Moderate，IoU=0.7）；同步报告 BEV AP。
 - 里程碑：
-  - [ ] W1：环境、数据读取、BEV 可视化
-  - [ ] W4：可复现 baseline A30（M1）
-  - [ ] W8：最优配置 B、消融、失败分析（M2）
+  - [x] W1：环境、数据读取、BEV 可视化
+- [ ] W4：可复现 baseline A30（M1）
+- [ ] W8：最优配置 B、消融、失败分析（M2）
 - 原则：先跑通闭环，再补原理；数据/权重/输出不入库；所有指标以实测为准。
 
 ## 当前状态
@@ -19,7 +19,8 @@
 - [x] 初始仓库骨架
 - [x] Python / NumPy / Matplotlib 环境检查
 - [x] KITTI `.bin` 点云读取与 BEV 可视化（高度 / 强度 / 距离）
-- [ ] PyTorch / OpenPCDet 环境（W2 云端）
+- [x] 本地 PyTorch 2.16.0+cpu（张量 / autograd 小练习通过）
+- [ ] OpenPCDet / GPU 训练环境（W2 云端）
 
 ## 环境检查
 
@@ -27,7 +28,9 @@
 python tools/check_env.py
 ```
 
-首次运行会显示 Python 版本以及 `numpy`、`matplotlib`、`torch` 等包的安装状态。本地已完成 Python / NumPy / Matplotlib 检查；PyTorch 与 OpenPCDet 延后到 W2 的云 Linux 环境处理。
+首次运行会显示 Python 版本以及 `numpy`、`matplotlib`、`torch` 等包的安装状态。本地已安装 Python 3.14、NumPy、pandas、Matplotlib 和 PyTorch 2.16.0+cpu；本地 PyTorch 只用于张量、autograd 和小模型练习，**OpenPCDet 训练走 W2 的云 Linux GPU 环境**。
+
+本地基础依赖见 `requirements-local.txt`。
 
 ## BEV 可视化
 
