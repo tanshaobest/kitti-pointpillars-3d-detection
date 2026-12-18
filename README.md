@@ -28,6 +28,18 @@ python tools/check_env.py
 
 首次运行会显示 Python 版本以及 `numpy`、`matplotlib`、`torch` 等包的安装状态。缺少 PyTorch 时，下一步先安装 CPU 版本或云 GPU 环境即可。
 
+## BEV 可视化
+
+```bash
+python tools/plot_bev.py
+```
+
+运行后为 KITTI `000008` 帧生成高度、反射强度和距离三张 BEV 图：
+
+![KITTI 000008 BEV height](figures/bev_000008_height.png)
+
+[查看反射强度视图](figures/bev_000008_intensity.png) · [查看距离视图](figures/bev_000008_range.png)
+
 ## 后续命令
 
 ```bash

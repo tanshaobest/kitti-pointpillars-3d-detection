@@ -12,26 +12,42 @@ def main():
     x, y, z, intensity = points.T
     mask = (x > 0) & (x < 80) & (np.abs(y) < 40)
 
-    fig, ax = plt.subplots(figsize=(9, 7))
-    scatter = ax.scatter(
-        x[mask],
-        y[mask],
-        c=z[mask],
-        s=0.5,
-        cmap="viridis",
-        vmin=-3,
-        vmax=3,
-    )
-    ax.set_xlabel("x forward (m)")
-    ax.set_ylabel("y left (m)")
-    ax.set_title("KITTI 000008 BEV (colored by height)")
-    ax.set_aspect("equal")
-    fig.colorbar(scatter, ax=ax, label="z (m)")
+    views = {
+        "height": (z, -3, 3),
+        "intensity": (intensity, 0, 1),
+        "range": (np.sqrt(x**2 + y**2), 0, 80),
+    }
+    colorbar_labels = {
+        "height": "z (m)",
+        "intensity": "intensity",
+        "range": "range (m)",
+    }
 
-    Path("figures").mkdir(exist_ok=True)
-    fig.tight_layout()
-    fig.savefig("figures/bev_000008.png", dpi=160)
-    print("saved figures/bev_000008.png")
+    figures_dir = Path("figures")
+    figures_dir.mkdir(exist_ok=True)
+
+    for name, (values, vmin, vmax) in views.items():
+        fig, ax = plt.subplots(figsize=(9, 7))
+        scatter = ax.scatter(
+            x[mask],
+            y[mask],
+            c=values[mask],
+            s=0.5,
+            cmap="viridis",
+            vmin=vmin,
+            vmax=vmax,
+        )
+        ax.set_xlabel("x forward (m)")
+        ax.set_ylabel("y left (m)")
+        ax.set_title(f"KITTI 000008 BEV (colored by {name})")
+        ax.set_aspect("equal")
+        fig.colorbar(scatter, ax=ax, label=colorbar_labels[name])
+
+        fig.tight_layout()
+        output_path = figures_dir / f"bev_000008_{name}.png"
+        fig.savefig(output_path, dpi=160)
+        plt.close(fig)
+        print(f"saved {output_path}")
 
 
 if __name__ == "__main__":
