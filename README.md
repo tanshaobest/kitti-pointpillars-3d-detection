@@ -1,0 +1,52 @@
+# KITTI PointPillars 3D Object Detection
+
+2027 届春招个人项目：基于 OpenPCDet / PointPillars 跑通 KITTI 点云 3D 目标检测，并完成可复现的评估、可视化与受控消融。
+
+## 目标
+
+- 数据：KITTI 3D detection，官方 train/val 划分；固定 mini-train 子集，**不使用 test 标签**。
+- 模型：PointPillars，唯一模型线，不换模型家族。
+- 主指标：Car 3D AP（Moderate，IoU=0.7）；同步报告 BEV AP。
+- 里程碑：
+  - [ ] W1：环境、数据读取、BEV 可视化
+  - [ ] W4：可复现 baseline A30（M1）
+  - [ ] W8：最优配置 B、消融、失败分析（M2）
+- 原则：先跑通闭环，再补原理；数据/权重/输出不入库；所有指标以实测为准。
+
+## 当前状态
+
+- [x] Day 1：Git / SSH 配置完成
+- [x] 初始仓库骨架
+- [ ] Python / PyTorch 环境检查
+- [ ] KITTI `.bin` 点云读取与 BEV 可视化
+
+## 环境检查
+
+```bash
+python tools/check_env.py
+```
+
+首次运行会显示 Python 版本以及 `numpy`、`matplotlib`、`torch` 等包的安装状态。缺少 PyTorch 时，下一步先安装 CPU 版本或云 GPU 环境即可。
+
+## 后续命令
+
+```bash
+# 查看仓库状态
+git status
+
+# 查看提交记录
+git log --oneline
+```
+
+## 目录约定
+
+```text
+tools/       环境检查、数据读取、可视化等小工具
+configs/     训练与评估配置
+docs/        数据卡、实验日志与分析
+reports/     周报与里程碑报告
+figures/     可视化结果
+```
+
+数据、权重和大文件不进入 Git；训练环境与数据集路径会在对应周次补充到 README。
+

@@ -1,0 +1,21 @@
+# Data and outputs
+data/
+outputs/
+checkpoints/
+*.pth
+*.pt
+*.pkl
+*.bin
+
+# Environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
