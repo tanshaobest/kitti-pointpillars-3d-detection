@@ -84,4 +84,4 @@ CUDA ops import OK
 
 - `/home/featurize/work`：云端同步盘，代码和重要日志放这里，但读写慢、有配额。
 - `/home/featurize/data`：本地高速盘，KITTI 原始数据放这里；实例释放后会删除。
-- 尚未完成：KITTI 数据下载与准备、预训练评估 `A_ref`。
+- 后续的 KITTI 数据准备与 A_ref、A10/A30、W5–W8 实验见 [`reports/M2.md`](../reports/M2.md)；本页只记录 W2 的环境搭建。

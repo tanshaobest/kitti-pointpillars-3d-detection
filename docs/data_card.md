@@ -22,7 +22,7 @@
   输出到 `ImageSets/mini_train.txt`，并按 ID 排序保存，生成脚本为
   [`tools/make_kitti_mini_split.py`](../tools/make_kitti_mini_split.py)。
 - **验证集**：保持官方 `val.txt` 的 3769 帧不变。`A_ref` 与后续 A/B 实验都在同一验证集上比较。
-- 当前只完成 A_ref 预训练基线，**尚未训练 mini-train**。
+- 上述划分与 infos 已用于 A_ref、A10、A30 以及 W5–W7 的实验；最终配置与完整结果见 [`reports/M2.md`](../reports/M2.md)。
 
 ## 预处理与已知取舍
 
