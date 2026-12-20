@@ -98,6 +98,22 @@ def self_test(iou3d_nms_utils) -> None:
     print("self-test passed")
 
 
+def load_cpu_kitti_eval(openpcdet_root: Path):
+    """Execute upstream eval.py without importing its numba.cuda rotate_iou module."""
+    eval_path = (
+        openpcdet_root
+        / "pcdet/datasets/kitti/kitti_object_eval_python/eval.py"
+    )
+    source = eval_path.read_text()
+    old_import = "from .rotate_iou import rotate_iou_gpu_eval"
+    if old_import not in source:
+        raise RuntimeError(f"unexpected upstream eval.py: missing {old_import!r}")
+    source = source.replace(old_import, "rotate_iou_gpu_eval = None")
+    namespace = {"__name__": "openpcdet_kitti_eval_cpu", "__file__": str(eval_path)}
+    exec(compile(source, str(eval_path), "exec"), namespace)
+    return namespace
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--openpcdet-root", default="/home/featurize/work/OpenPCDet")
@@ -111,14 +127,14 @@ def main() -> None:
     args = parser.parse_args()
 
     sys.path.insert(0, str(Path(args.openpcdet_root).resolve()))
-    from pcdet.datasets.kitti.kitti_object_eval_python import eval as kitti_eval
     from pcdet.ops.iou3d_nms import iou3d_nms_utils
 
     if args.self_test:
         self_test(iou3d_nms_utils)
         return
 
-    kitti_eval.rotate_iou_gpu_eval = rotate_iou_cpu_factory(iou3d_nms_utils)
+    kitti_eval = load_cpu_kitti_eval(Path(args.openpcdet_root).resolve())
+    kitti_eval["rotate_iou_gpu_eval"] = rotate_iou_cpu_factory(iou3d_nms_utils)
     with open(args.result, "rb") as f:
         det_annos = pickle.load(f)
     with open(args.val_info, "rb") as f:
@@ -129,7 +145,7 @@ def main() -> None:
     if gt_ids != res_ids:
         raise ValueError("result.pkl frame order does not match kitti_infos_val.pkl")
     print(f"Loaded {len(det_annos)} predictions and {len(gt_annos)} ground-truth records", flush=True)
-    result_str, result_dict = kitti_eval.get_official_eval_result(
+    result_str, result_dict = kitti_eval["get_official_eval_result"](
         gt_annos, det_annos, ["Car", "Pedestrian", "Cyclist"]
     )
     print(result_str, flush=True)
