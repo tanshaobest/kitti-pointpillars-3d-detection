@@ -20,7 +20,7 @@
 - [x] Python / NumPy / Matplotlib 环境检查
 - [x] KITTI `.bin` 点云读取与 BEV 可视化（高度 / 强度 / 距离）
 - [x] 本地 PyTorch 2.16.0+cpu（张量 / autograd 小练习通过）
-- [ ] OpenPCDet / GPU 训练环境（W2 云端）
+- [x] W2 云端 GPU 环境：RTX 4090，PyTorch 2.2.2+cu121，CUDA 12.1 / nvcc 12.1.105，spconv 2.3.8；OpenPCDet 0.6.0 编译与 CUDA 算子导入通过，见 [云端环境记录](docs/cloud_setup.md)
 
 ## 环境检查
 
@@ -64,4 +64,4 @@ reports/     周报与里程碑报告
 figures/     可视化结果
 ```
 
-数据、权重和大文件不进入 Git；训练环境与数据集路径会在对应周次补充到 README。
+数据、权重和大文件不进入 Git；W2 训练环境已记录，KITTI 数据下载与 `A_ref` 仍待执行。
