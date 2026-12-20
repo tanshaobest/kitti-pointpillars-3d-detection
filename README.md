@@ -18,7 +18,7 @@
   - [x] W8：推理验证、可视化、M2 终稿与 v1.0
 - 原则：先跑通闭环，再补原理；数据/权重/输出不入库；所有指标以实测为准。
 
-## 每周完成了什么
+## 成果摘要
 
 - **准备阶段 / W1 — 环境、数据读取与 BEV 可视化**：完成 Git / SSH 配置、仓库骨架和 Python / NumPy / Matplotlib 环境检查；本地 PyTorch 2.16.0+cpu 张量 / autograd 小练习通过；完成 KITTI `.bin` 点云读取及高度 / 强度 / 距离 BEV 图。
 - **W2 — 云端环境、数据准备与 A_ref**：搭建 RTX 4090 云端环境（PyTorch 2.2.2+cu121、CUDA 12.1 / nvcc 12.1.105、spconv 2.3.8），编译 OpenPCDet 0.6.0 并验证 CUDA 算子；固定 930 帧 mini-train（seed=42）与官方 val 3769 帧；官方预训练 A_ref 实测 Car 3D AP_R40 Moderate **78.42**。见 [云端环境记录](docs/cloud_setup.md)、[数据卡](docs/data_card.md)、[A_ref 报告](reports/A_ref.md)。
