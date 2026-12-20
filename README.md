@@ -15,7 +15,7 @@
   - [x] W5：数据增强单因素消融（单 seed）
   - [x] W6：学习率与训练预算受控实验（单 seed）
   - [x] W7：第二 seed 复核并选定最终配置 B
-  - [ ] W8：最优配置 B、消融、失败分析（M2）
+  - [x] W8：推理验证、可视化、问答、模拟面试、M2 终稿与 v1.0
 - 原则：先跑通闭环，再补原理；数据/权重/输出不入库；所有指标以实测为准。
 
 ## 当前状态
@@ -34,6 +34,7 @@
 - [x] W5 数据增强消融：结果与限制见 [`reports/W5_ablation.md`](reports/W5_ablation.md)
 - [x] W6 学习率/训练预算：Car 最高为 60 epochs 的 70.42，但三类均值未提升；见 [`reports/W6_tuning.md`](reports/W6_tuning.md)
 - [x] W7 复核：B 选定为 60 epochs 全增强；两 seed Car 70.42 / 71.35，均值 **70.89**；见 [`reports/W7_B_validation.md`](reports/W7_B_validation.md)
+- [x] W8 收尾：推理验证、BEV 定性案例、12 道问答、模拟面试与 [M2 终稿](reports/M2.md)；仓库 tag `v1.0`
 
 ## 环境检查
 
@@ -120,9 +121,26 @@ A10 的 Pedestrian / Cyclist 3D AP_R40 Moderate 分别为 31.83 / 41.85。完整
 对应 [`configs/B_final.yaml`](configs/B_final.yaml)。
 主指标 **Car 3D AP_R40 Moderate = 70.89（两 seed 均值）**，三类均值 54.98。
 完整数值与限制见 [`reports/W7_B_validation.md`](reports/W7_B_validation.md)，
-过程稿见 [`reports/M2_draft.md`](reports/M2_draft.md)。
+项目终稿见 [`reports/M2.md`](reports/M2.md)。
 
 ![W7 两个候选的双 seed 对比](figures/w7_b_seed_comparison.png)
+
+## W8 收尾：推理验证、案例与面试准备
+
+- **推理验证：** B 的两个 seed 都重载 checkpoint 并对 3769 帧 val 推理，输出 94k 量级预测，
+  帧顺序一致、无 NaN/Inf；端到端（batch 4，含数据管线）25.93 / 33.82 ms/帧，
+  平均 29.88 ms/帧（33.47 FPS，单 RTX 4090）。未做 ONNX/TensorRT 或生产压测。
+  见 [`reports/W8_deployment.md`](reports/W8_deployment.md)。
+- **定性案例：** 000035（典型：GT Car×3、Cyclist×1、Pedestrian×1）与 000001
+  （Cyclist 漏检：Cyclist 在 score≥0.3 下无预测）。
+
+![W8 典型帧 000035：B 的 BEV 检测 overlay](figures/w8_case_000035.jpg)
+
+![W8 漏检案例 000001：B 的 BEV 检测 overlay](figures/w8_case_000001.jpg)
+
+- **面试准备：** [`docs/interview_qa.md`](docs/interview_qa.md)（12 道问答）与
+  [`docs/mock_interview.md`](docs/mock_interview.md)（25–30 分钟模拟面试与评分表）。
+- **M2 终稿：** [`reports/M2.md`](reports/M2.md)。
 
 ## BEV 可视化
 
@@ -156,4 +174,5 @@ reports/     周报与里程碑报告
 figures/     可视化结果
 ```
 
-数据、权重和大文件不进入 Git；W2–W7 已记录。下一步：W8 收尾（延迟/部署验证、可视化、问答与 M2 终稿、repo tag v1.0）。
+数据、权重和大文件不进入 Git；W2–W8 已完成并记录在 README，M2 终稿位于
+[`reports/M2.md`](reports/M2.md)，版本 `v1.0`。

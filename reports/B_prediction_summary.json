@@ -1,0 +1,41 @@
+{
+  "result_file": "/home/featurize/work/OpenPCDet/output/kitti_models/tuning/tune_lr003_e60/W6/eval/eval_with_train/epoch_60/val/result.pkl",
+  "val_frames": 3769,
+  "frame_ids_and_order_match_infos": true,
+  "frames_with_nonfinite": 0,
+  "total_predictions": 91433,
+  "avg_predictions_per_frame": 24.259,
+  "total_predictions_score_ge_0.3": 27705,
+  "frames_with_no_prediction_score_ge_0.3": 20,
+  "by_class": {
+    "Car": {
+      "all_predictions": 38495,
+      "predictions_score_ge_0.3": 18268,
+      "gt_all_difficulty": 14385,
+      "mean_score": 0.4229,
+      "score_min": 0.1,
+      "score_max": 0.9834
+    },
+    "Pedestrian": {
+      "all_predictions": 36281,
+      "predictions_score_ge_0.3": 6787,
+      "gt_all_difficulty": 2280,
+      "mean_score": 0.2191,
+      "score_min": 0.1,
+      "score_max": 0.9188
+    },
+    "Cyclist": {
+      "all_predictions": 16657,
+      "predictions_score_ge_0.3": 2650,
+      "gt_all_difficulty": 893,
+      "mean_score": 0.2139,
+      "score_min": 0.1,
+      "score_max": 0.9732
+    }
+  },
+  "notes": [
+    "Counts are not AP and do not count true positives directly.",
+    "all_predictions after NMS from the saved result.pkl.",
+    "Reproduced with tools/summarize_B_predictions.py on the cloud B seed-666 result."
+  ]
+}
