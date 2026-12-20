@@ -79,7 +79,13 @@ def main() -> None:
         gt_boxes = np.asarray(info["annos"]["gt_boxes_lidar"])
         gt_names = np.asarray(info["annos"]["name"])
         keep = gt_names != "DontCare"
-        gt_boxes, gt_names = gt_boxes[keep], gt_names[keep]
+        # OpenPCDet KITTI infos keep names including DontCare, but gt_boxes_lidar
+        # already excludes them. Handle both already-filtered and unfiltered forms.
+        if len(gt_boxes) == len(gt_names):
+            gt_boxes, gt_names = gt_boxes[keep], gt_names[keep]
+        else:
+            gt_names = gt_names[keep]
+            assert len(gt_boxes) == len(gt_names)
         pred_names = np.asarray(pred["name"])
         pred_scores = np.asarray(pred["score"])
         pred_boxes = np.asarray(pred["boxes_lidar"])
