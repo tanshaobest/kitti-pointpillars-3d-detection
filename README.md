@@ -6,13 +6,13 @@
 
 - 数据：KITTI 3D detection，官方 train/val 划分；固定 mini-train 子集，**不使用 test 标签**。
 - 模型：PointPillars，唯一模型线，不换模型家族。
-- 主指标：Car 3D AP（Moderate，IoU=0.7；当前 A_ref 记录 AP_R40）；同步报告 BEV AP。
+- 主指标：Car 3D AP（Moderate，IoU=0.7；当前记录 AP_R40）；同步报告 BEV AP。
 - 里程碑：
-- [x] W1：环境、数据读取、BEV 可视化
-- [x] W2：OpenPCDet 云端环境、KITTI 数据准备、A_ref 预训练基线
-- [x] W3：930 帧 mini-train 上的 A10（10 epochs，随机初始化）
-- [ ] W4：可复现 baseline A30（M1）
-- [ ] W8：最优配置 B、消融、失败分析（M2）
+  - [x] W1：环境、数据读取、BEV 可视化
+  - [x] W2：OpenPCDet 云端环境、KITTI 数据准备、A_ref 预训练基线
+  - [x] W3：930 帧 mini-train 上的 A10（10 epochs，随机初始化）
+  - [ ] W4：可复现 baseline A30（M1）
+  - [ ] W8：最优配置 B、消融、失败分析（M2）
 - 原则：先跑通闭环，再补原理；数据/权重/输出不入库；所有指标以实测为准。
 
 ## 当前状态
