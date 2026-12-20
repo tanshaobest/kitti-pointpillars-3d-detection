@@ -1,0 +1,52 @@
+{
+  "abl_no_gt_sampling": {
+    "removed_augmentations": [
+      "gt_sampling"
+    ],
+    "remaining_augmentations": [
+      "random_world_flip",
+      "random_world_rotation",
+      "random_world_scaling"
+    ]
+  },
+  "abl_no_flip": {
+    "removed_augmentations": [
+      "random_world_flip"
+    ],
+    "remaining_augmentations": [
+      "gt_sampling",
+      "random_world_rotation",
+      "random_world_scaling"
+    ]
+  },
+  "abl_no_rotation": {
+    "removed_augmentations": [
+      "random_world_rotation"
+    ],
+    "remaining_augmentations": [
+      "gt_sampling",
+      "random_world_flip",
+      "random_world_scaling"
+    ]
+  },
+  "abl_no_scaling": {
+    "removed_augmentations": [
+      "random_world_scaling"
+    ],
+    "remaining_augmentations": [
+      "gt_sampling",
+      "random_world_flip",
+      "random_world_rotation"
+    ]
+  },
+  "abl_no_geometric": {
+    "removed_augmentations": [
+      "random_world_flip",
+      "random_world_rotation",
+      "random_world_scaling"
+    ],
+    "remaining_augmentations": [
+      "gt_sampling"
+    ]
+  }
+}
