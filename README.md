@@ -15,7 +15,7 @@
   - [x] W5：数据增强单因素消融（单 seed）
   - [x] W6：学习率与训练预算受控实验（单 seed）
   - [x] W7：第二 seed 复核并选定最终配置 B
-  - [x] W8：推理验证、可视化、问答、模拟面试、M2 终稿与 v1.0
+  - [x] W8：推理验证、可视化、M2 终稿与 v1.0
 - 原则：先跑通闭环，再补原理；数据/权重/输出不入库；所有指标以实测为准。
 
 ## 当前状态
@@ -34,7 +34,7 @@
 - [x] W5 数据增强消融：结果与限制见 [`reports/W5_ablation.md`](reports/W5_ablation.md)
 - [x] W6 学习率/训练预算：Car 最高为 60 epochs 的 70.42，但三类均值未提升；见 [`reports/W6_tuning.md`](reports/W6_tuning.md)
 - [x] W7 复核：B 选定为 60 epochs 全增强；两 seed Car 70.42 / 71.35，均值 **70.89**；见 [`reports/W7_B_validation.md`](reports/W7_B_validation.md)
-- [x] W8 收尾：推理验证、BEV 定性案例、12 道问答、模拟面试与 [M2 终稿](reports/M2.md)；仓库 tag `v1.0`
+- [x] W8 收尾：推理验证、BEV 定性案例与 [M2 终稿](reports/M2.md)；仓库 tag `v1.0`
 
 ## 环境检查
 
@@ -125,7 +125,7 @@ A10 的 Pedestrian / Cyclist 3D AP_R40 Moderate 分别为 31.83 / 41.85。完整
 
 ![W7 两个候选的双 seed 对比](figures/w7_b_seed_comparison.png)
 
-## W8 收尾：推理验证、案例与面试准备
+## W8 收尾：推理验证与定性案例
 
 - **推理验证：** B 的两个 seed 都重载 checkpoint 并对 3769 帧 val 推理，输出 94k 量级预测，
   帧顺序一致、无 NaN/Inf；端到端（batch 4，含数据管线）25.93 / 33.82 ms/帧，
@@ -138,8 +138,6 @@ A10 的 Pedestrian / Cyclist 3D AP_R40 Moderate 分别为 31.83 / 41.85。完整
 
 ![W8 漏检案例 000001：B 的 BEV 检测 overlay](figures/w8_case_000001.jpg)
 
-- **面试准备：** [`docs/interview_qa.md`](docs/interview_qa.md)（12 道问答）与
-  [`docs/mock_interview.md`](docs/mock_interview.md)（25–30 分钟模拟面试与评分表）。
 - **M2 终稿：** [`reports/M2.md`](reports/M2.md)。
 
 ## BEV 可视化
