@@ -6,9 +6,10 @@
 
 - 数据：KITTI 3D detection，官方 train/val 划分；固定 mini-train 子集，**不使用 test 标签**。
 - 模型：PointPillars，唯一模型线，不换模型家族。
-- 主指标：Car 3D AP（Moderate，IoU=0.7）；同步报告 BEV AP。
+- 主指标：Car 3D AP（Moderate，IoU=0.7；当前 A_ref 记录 AP_R40）；同步报告 BEV AP。
 - 里程碑：
-  - [x] W1：环境、数据读取、BEV 可视化
+- [x] W1：环境、数据读取、BEV 可视化
+- [x] W2：OpenPCDet 云端环境、KITTI 数据准备、A_ref 预训练基线
 - [ ] W4：可复现 baseline A30（M1）
 - [ ] W8：最优配置 B、消融、失败分析（M2）
 - 原则：先跑通闭环，再补原理；数据/权重/输出不入库；所有指标以实测为准。
@@ -21,6 +22,8 @@
 - [x] KITTI `.bin` 点云读取与 BEV 可视化（高度 / 强度 / 距离）
 - [x] 本地 PyTorch 2.16.0+cpu（张量 / autograd 小练习通过）
 - [x] W2 云端 GPU 环境：RTX 4090，PyTorch 2.2.2+cu121，CUDA 12.1 / nvcc 12.1.105，spconv 2.3.8；OpenPCDet 0.6.0 编译与 CUDA 算子导入通过，见 [云端环境记录](docs/cloud_setup.md)
+- [x] KITTI 数据：官方 train/val，mini-train 930 帧（seed=42），官方 val 3769 帧；见 [数据卡](docs/data_card.md)
+- [x] A_ref：官方 PointPillars 预训练权重在官方 val 上的实测结果；Car 3D AP_R40 Moderate = **78.42**，见 [A_ref 报告](reports/A_ref.md)
 
 ## 环境检查
 
@@ -31,6 +34,16 @@ python tools/check_env.py
 首次运行会显示 Python 版本以及 `numpy`、`matplotlib`、`torch` 等包的安装状态。本地已安装 Python 3.14、NumPy、pandas、Matplotlib 和 PyTorch 2.16.0+cpu；本地 PyTorch 只用于张量、autograd 和小模型练习，**OpenPCDet 训练走 W2 的云 Linux GPU 环境**。
 
 本地基础依赖见 `requirements-local.txt`。
+
+## A_ref 预训练基线
+
+| 类别 | 3D AP_R40 Easy | 3D AP_R40 Moderate | 3D AP_R40 Hard |
+|---|---:|---:|---:|
+| Car | 87.79 | **78.42** | 75.20 |
+| Pedestrian | 57.30 | 51.45 | 46.87 |
+| Cyclist | 81.57 | 62.94 | 58.96 |
+
+口径：官方 KITTI val 3769 帧、IoU=0.70、AP_R40；模型为官方 PointPillars 预训练权重（未在 mini-train 上训练）。完整 3D/BEV 表、评估器回退说明和复现命令见 [A_ref 报告](reports/A_ref.md)。
 
 ## BEV 可视化
 
@@ -64,4 +77,4 @@ reports/     周报与里程碑报告
 figures/     可视化结果
 ```
 
-数据、权重和大文件不进入 Git；W2 训练环境已记录，KITTI 数据下载与 `A_ref` 仍待执行。
+数据、权重和大文件不进入 Git；W2 环境、数据准备和 A_ref 已记录。下一步是在 930 帧 mini-train 上训练 baseline（A10 → A30）。

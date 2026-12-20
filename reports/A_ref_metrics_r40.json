@@ -1,0 +1,14 @@
+{
+  "dataset": "KITTI official val (3769 frames)",
+  "metric": "AP_R40, percent",
+  "checkpoint": "pointpillar_7728.pth",
+  "checkpoint_size": 19383576,
+  "checkpoint_git_blob_sha1": "1ffb848688ed2bbfcfc0a52cf9eec66506b419f8",
+  "evaluator": "OpenPCDet kitti_object_eval_python with CPU rotated-IoU fallback",
+  "Car_3d": {"easy": 87.79, "moderate": 78.42, "hard": 75.20},
+  "Car_bev": {"easy": 92.06, "moderate": 88.08, "hard": 86.68},
+  "Pedestrian_3d": {"easy": 57.30, "moderate": 51.45, "hard": 46.87},
+  "Pedestrian_bev": {"easy": 61.73, "moderate": 56.12, "hard": 52.19},
+  "Cyclist_3d": {"easy": 81.57, "moderate": 62.94, "hard": 58.96},
+  "Cyclist_bev": {"easy": 85.26, "moderate": 66.34, "hard": 62.35}
+}
