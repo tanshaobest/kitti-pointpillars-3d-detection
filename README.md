@@ -1,6 +1,6 @@
 # KITTI PointPillars 3D Object Detection
 
-2027 届春招个人项目：基于 OpenPCDet / PointPillars 跑通 KITTI 点云 3D 目标检测，并完成可复现的评估、可视化与受控消融。
+个人项目：基于 OpenPCDet / PointPillars 跑通 KITTI 点云 3D 目标检测，并完成可复现的评估、可视化与受控消融。
 
 ## 目标
 
