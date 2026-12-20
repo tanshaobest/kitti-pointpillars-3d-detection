@@ -125,6 +125,7 @@ def main() -> None:
         default="/home/featurize/work/OpenPCDet/output/kitti_models/pointpillar/A_ref/eval/epoch_7728/val/A_ref/result.pkl",
     )
     parser.add_argument("--out-dir", default="/home/featurize/work/kitti-pointpillars-3d-detection/reports")
+    parser.add_argument("--tag", default="A_ref", help="prefix for saved metric files")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
 
@@ -153,8 +154,8 @@ def main() -> None:
     print(result_str, flush=True)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "A_ref_metrics.txt").write_text(result_str)
-    (out_dir / "A_ref_metrics.json").write_text(json.dumps(result_dict, indent=2) + "\n")
+    (out_dir / f"{args.tag}_metrics.txt").write_text(result_str)
+    (out_dir / f"{args.tag}_metrics.json").write_text(json.dumps(result_dict, indent=2) + "\n")
     print("saved metrics to", out_dir, flush=True)
 
 
