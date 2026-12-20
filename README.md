@@ -11,7 +11,7 @@
   - [x] W1：环境、数据读取、BEV 可视化
   - [x] W2：OpenPCDet 云端环境、KITTI 数据准备、A_ref 预训练基线
   - [x] W3：930 帧 mini-train 上的 A10（10 epochs，随机初始化）
-  - [ ] W4：可复现 baseline A30（M1）
+  - [ ] W4：可复现 baseline A30（A30 已完成；M1 报告待写）
   - [ ] W8：最优配置 B、消融、失败分析（M2）
 - 原则：先跑通闭环，再补原理；数据/权重/输出不入库；所有指标以实测为准。
 
@@ -26,6 +26,7 @@
 - [x] KITTI 数据：官方 train/val，mini-train 930 帧（seed=42），官方 val 3769 帧；见 [数据卡](docs/data_card.md)
 - [x] A_ref：官方 PointPillars 预训练权重在官方 val 上的实测结果；Car 3D AP_R40 Moderate = **78.42**，见 [A_ref 报告](reports/A_ref.md)
 - [x] A10：930 帧 mini-train、随机初始化、10 epochs；Car 3D AP_R40 Moderate = **61.09**，见 [A10 报告](reports/A10.md)
+- [x] A30：930 帧 mini-train、随机初始化、30 epochs；Car 3D AP_R40 Moderate = **69.88**，见 [A30 报告](reports/A30.md)
 
 ## 环境检查
 
@@ -55,6 +56,16 @@ python tools/check_env.py
 | **A10** | 930 帧 mini-train × 10 epochs | 随机初始化 | **61.09** |
 
 A10 的 Pedestrian / Cyclist 3D AP_R40 Moderate 分别为 31.83 / 41.85。完整结果见 [A10 报告](reports/A10.md)。A10 只用于确认训练闭环，尚未达到最终 baseline；下一步是 A30（M1）。
+
+## A30 baseline（30 epochs）
+
+| 运行 | 训练数据 | 初始化 | Car | Pedestrian | Cyclist |
+|---|---|---|---:|---:|---:|
+| A_ref | 只评估 | 官方预训练 | 78.42 | 51.45 | 62.94 |
+| A10 | 930 帧 × 10 epochs | 随机初始化 | 61.09 | 31.83 | 41.85 |
+| **A30** | 930 帧 × 30 epochs | 随机初始化 | **69.88** | **38.43** | **55.06** |
+
+表中数值为 3D AP_R40 Moderate（KITTI val 3769 帧，IoU=0.70）。完整 Easy/Moderate/Hard 和 BEV 表见 [A30 报告](reports/A30.md)。A30 相比 A10 有提升，但仍低于 A_ref；下一个交付是 M1 报告与可视化，之后进入数据增强消融。
 
 ## BEV 可视化
 
@@ -88,4 +99,4 @@ reports/     周报与里程碑报告
 figures/     可视化结果
 ```
 
-数据、权重和大文件不进入 Git；W2 环境、数据准备、A_ref 和 A10 已记录。下一步是 930 帧 mini-train 上的 A30 可复现 baseline（M1）。
+数据、权重和大文件不进入 Git；W2 环境、数据准备、A_ref、A10 和 A30 已记录。下一步：M1 baseline 报告与可视化，然后进入数据增强消融（W5）。
