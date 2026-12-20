@@ -6,7 +6,7 @@
   "epochs": 30,
   "batch_size": 4,
   "initialization": "random (no pretrained weights)",
-  "Car_3d": {"easy": 85.52, "moderate": 69.88, "hard": 65.16},
+  "Car_3d": {"easy": 83.52, "moderate": 69.88, "hard": 65.16},
   "Car_bev": {"easy": 92.12, "moderate": 85.27, "hard": 82.57},
   "Pedestrian_3d": {"easy": 43.42, "moderate": 38.43, "hard": 34.68},
   "Pedestrian_bev": {"easy": 49.23, "moderate": 44.22, "hard": 40.61},

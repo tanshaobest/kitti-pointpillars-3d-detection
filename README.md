@@ -12,6 +12,7 @@
   - [x] W2：OpenPCDet 云端环境、KITTI 数据准备、A_ref 预训练基线
   - [x] W3：930 帧 mini-train 上的 A10（10 epochs，随机初始化）
   - [x] W4：可复现 baseline A30 + M1 报告
+  - [x] W5：数据增强单因素消融（单 seed）
   - [ ] W8：最优配置 B、消融、失败分析（M2）
 - 原则：先跑通闭环，再补原理；数据/权重/输出不入库；所有指标以实测为准。
 
@@ -28,6 +29,7 @@
 - [x] A10：930 帧 mini-train、随机初始化、10 epochs；Car 3D AP_R40 Moderate = **61.09**，见 [A10 报告](reports/A10.md)
 - [x] A30：930 帧 mini-train、随机初始化、30 epochs；Car 3D AP_R40 Moderate = **69.88**，见 [A30 报告](reports/A30.md)
 - [x] M1 baseline 验收报告：[`reports/M1_baseline.md`](reports/M1_baseline.md)（含 A_ref/A10/A30 对比图与复现步骤）
+- [x] W5 数据增强消融：结果与限制见 [`reports/W5_ablation.md`](reports/W5_ablation.md)
 
 ## 环境检查
 
@@ -72,6 +74,22 @@ A10 的 Pedestrian / Cyclist 3D AP_R40 Moderate 分别为 31.83 / 41.85。完整
 
 **M1 baseline 验收报告已完成：**[`reports/M1_baseline.md`](reports/M1_baseline.md)。
 
+## W5 数据增强消融（3D AP_R40 Moderate）
+
+| 运行 | 移除的增强 | Car | Pedestrian | Cyclist |
+|---|---|---:|---:|---:|
+| **A30 baseline** | 全部保留 | **69.88** | **38.43** | **55.06** |
+| `abl_no_gt_sampling` | gt_sampling | 57.24 | 27.99 | 3.24 |
+| `abl_no_flip` | random_world_flip | 67.90 | 34.70 | 46.52 |
+| `abl_no_rotation` | random_world_rotation | 66.77 | 38.35 | 42.61 |
+| `abl_no_scaling` | random_world_scaling | 68.84 | 38.59 | 48.34 |
+| `abl_no_geometric` | flip + rotation + scaling | 50.39 | 8.33 | 11.44 |
+
+一次只移除一项增强，其余配置、seed、epoch 与评估口径固定。单 seed 结果只作消融信号，不当作最终结论。
+完整 3D/BEV Easy/Moderate/Hard 与限制见 [`reports/W5_ablation.md`](reports/W5_ablation.md)。
+
+![W5 数据增强消融](figures/w5_ablation_3d_ap_r40.png)
+
 ## BEV 可视化
 
 ```bash
@@ -104,4 +122,4 @@ reports/     周报与里程碑报告
 figures/     可视化结果
 ```
 
-数据、权重和大文件不进入 Git；W2 环境、数据准备、A_ref、A10、A30 与 M1 已记录。下一步：数据增强消融（W5）。
+数据、权重和大文件不进入 Git；W2 环境、数据准备、A_ref、A10、A30、M1 与 W5 已记录。下一步：学习率/损失受控实验与最终 B。

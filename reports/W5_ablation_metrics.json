@@ -1,0 +1,103 @@
+{
+  "dataset": "KITTI official val (3769 frames)",
+  "train_split": "mini_train 930 frames, seed=42",
+  "metric": "AP_R40, percent, IoU=0.70",
+  "run": "W5 single-factor data-augmentation ablation",
+  "seed": 666,
+  "epochs": 30,
+  "batch_size": 4,
+  "initialization": "random (no pretrained weights)",
+  "ordering": "3d_ap_r40 and bev_ap_r40 lists are [easy, moderate, hard]",
+  "runs": {
+    "A30": {
+      "removed": [],
+      "remaining": ["gt_sampling", "random_world_flip", "random_world_rotation", "random_world_scaling"],
+      "avg_predicted_objects": 27.427,
+      "3d_ap_r40": {
+        "Car": [83.52, 69.88, 65.16],
+        "Pedestrian": [43.42, 38.43, 34.68],
+        "Cyclist": [73.71, 55.06, 51.38]
+      },
+      "bev_ap_r40": {
+        "Car": [92.12, 85.27, 82.57],
+        "Pedestrian": [49.23, 44.22, 40.61],
+        "Cyclist": [76.74, 58.21, 54.27]
+      }
+    },
+    "abl_no_gt_sampling": {
+      "removed": ["gt_sampling"],
+      "remaining": ["random_world_flip", "random_world_rotation", "random_world_scaling"],
+      "avg_predicted_objects": 10.467,
+      "3d_ap_r40": {
+        "Car": [69.73, 57.24, 53.04],
+        "Pedestrian": [32.13, 27.99, 25.75],
+        "Cyclist": [4.17, 3.24, 3.07]
+      },
+      "bev_ap_r40": {
+        "Car": [90.59, 80.71, 76.56],
+        "Pedestrian": [43.49, 37.71, 35.46],
+        "Cyclist": [4.60, 3.80, 3.54]
+      }
+    },
+    "abl_no_flip": {
+      "removed": ["random_world_flip"],
+      "remaining": ["gt_sampling", "random_world_rotation", "random_world_scaling"],
+      "avg_predicted_objects": 26.823,
+      "3d_ap_r40": {
+        "Car": [79.55, 67.90, 63.28],
+        "Pedestrian": [39.02, 34.70, 31.37],
+        "Cyclist": [70.88, 46.52, 43.16]
+      },
+      "bev_ap_r40": {
+        "Car": [91.59, 84.92, 81.78],
+        "Pedestrian": [47.48, 42.92, 39.73],
+        "Cyclist": [77.02, 53.62, 49.60]
+      }
+    },
+    "abl_no_rotation": {
+      "removed": ["random_world_rotation"],
+      "remaining": ["gt_sampling", "random_world_flip", "random_world_scaling"],
+      "avg_predicted_objects": 26.364,
+      "3d_ap_r40": {
+        "Car": [79.65, 66.77, 62.90],
+        "Pedestrian": [42.19, 38.35, 32.28],
+        "Cyclist": [61.57, 42.61, 39.46]
+      },
+      "bev_ap_r40": {
+        "Car": [90.88, 84.01, 81.59],
+        "Pedestrian": [48.99, 42.49, 39.39],
+        "Cyclist": [68.42, 49.69, 45.88]
+      }
+    },
+    "abl_no_scaling": {
+      "removed": ["random_world_scaling"],
+      "remaining": ["gt_sampling", "random_world_flip", "random_world_rotation"],
+      "avg_predicted_objects": 27.603,
+      "3d_ap_r40": {
+        "Car": [79.80, 68.84, 64.52],
+        "Pedestrian": [43.64, 38.59, 34.75],
+        "Cyclist": [68.03, 48.34, 45.11]
+      },
+      "bev_ap_r40": {
+        "Car": [91.62, 85.10, 82.56],
+        "Pedestrian": [50.31, 45.12, 41.66],
+        "Cyclist": [74.08, 55.16, 51.26]
+      }
+    },
+    "abl_no_geometric": {
+      "removed": ["random_world_flip", "random_world_rotation", "random_world_scaling"],
+      "remaining": ["gt_sampling"],
+      "avg_predicted_objects": 17.692,
+      "3d_ap_r40": {
+        "Car": [61.75, 50.39, 47.16],
+        "Pedestrian": [9.11, 8.33, 7.46],
+        "Cyclist": [19.16, 11.44, 10.51]
+      },
+      "bev_ap_r40": {
+        "Car": [88.05, 78.11, 74.05],
+        "Pedestrian": [19.47, 18.22, 17.68],
+        "Cyclist": [27.82, 17.10, 15.78]
+      }
+    }
+  }
+}
