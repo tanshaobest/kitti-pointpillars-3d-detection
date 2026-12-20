@@ -1,0 +1,12 @@
+{
+  "tune_lr001_e30": {
+    "learning_rate": 0.001,
+    "epochs": 30,
+    "changed_from_A30": "learning_rate"
+  },
+  "tune_lr003_e60": {
+    "learning_rate": 0.003,
+    "epochs": 60,
+    "changed_from_A30": "epochs"
+  }
+}
