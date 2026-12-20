@@ -18,23 +18,16 @@
   - [x] W8：推理验证、可视化、M2 终稿与 v1.0
 - 原则：先跑通闭环，再补原理；数据/权重/输出不入库；所有指标以实测为准。
 
-## 当前状态
+## 每周完成了什么
 
-- [x] Day 1：Git / SSH 配置完成
-- [x] 初始仓库骨架
-- [x] Python / NumPy / Matplotlib 环境检查
-- [x] KITTI `.bin` 点云读取与 BEV 可视化（高度 / 强度 / 距离）
-- [x] 本地 PyTorch 2.16.0+cpu（张量 / autograd 小练习通过）
-- [x] W2 云端 GPU 环境：RTX 4090，PyTorch 2.2.2+cu121，CUDA 12.1 / nvcc 12.1.105，spconv 2.3.8；OpenPCDet 0.6.0 编译与 CUDA 算子导入通过，见 [云端环境记录](docs/cloud_setup.md)
-- [x] KITTI 数据：官方 train/val，mini-train 930 帧（seed=42），官方 val 3769 帧；见 [数据卡](docs/data_card.md)
-- [x] A_ref：官方 PointPillars 预训练权重在官方 val 上的实测结果；Car 3D AP_R40 Moderate = **78.42**，见 [A_ref 报告](reports/A_ref.md)
-- [x] A10：930 帧 mini-train、随机初始化、10 epochs；Car 3D AP_R40 Moderate = **61.09**，见 [A10 报告](reports/A10.md)
-- [x] A30：930 帧 mini-train、随机初始化、30 epochs；Car 3D AP_R40 Moderate = **69.88**，见 [A30 报告](reports/A30.md)
-- [x] M1 baseline 验收报告：[`reports/M1_baseline.md`](reports/M1_baseline.md)（含 A_ref/A10/A30 对比图与复现步骤）
-- [x] W5 数据增强消融：结果与限制见 [`reports/W5_ablation.md`](reports/W5_ablation.md)
-- [x] W6 学习率/训练预算：Car 最高为 60 epochs 的 70.42，但三类均值未提升；见 [`reports/W6_tuning.md`](reports/W6_tuning.md)
-- [x] W7 复核：B 选定为 60 epochs 全增强；两 seed Car 70.42 / 71.35，均值 **70.89**；见 [`reports/W7_B_validation.md`](reports/W7_B_validation.md)
-- [x] W8 收尾：推理验证、BEV 定性案例与 [M2 终稿](reports/M2.md)；仓库 tag `v1.0`
+- **准备阶段 / W1 — 环境、数据读取与 BEV 可视化**：完成 Git / SSH 配置、仓库骨架和 Python / NumPy / Matplotlib 环境检查；本地 PyTorch 2.16.0+cpu 张量 / autograd 小练习通过；完成 KITTI `.bin` 点云读取及高度 / 强度 / 距离 BEV 图。
+- **W2 — 云端环境、数据准备与 A_ref**：搭建 RTX 4090 云端环境（PyTorch 2.2.2+cu121、CUDA 12.1 / nvcc 12.1.105、spconv 2.3.8），编译 OpenPCDet 0.6.0 并验证 CUDA 算子；固定 930 帧 mini-train（seed=42）与官方 val 3769 帧；官方预训练 A_ref 实测 Car 3D AP_R40 Moderate **78.42**。见 [云端环境记录](docs/cloud_setup.md)、[数据卡](docs/data_card.md)、[A_ref 报告](reports/A_ref.md)。
+- **W3 — A10（10 epochs）**：930 帧 mini-train、随机初始化训练 10 epochs；Car 3D AP_R40 Moderate **61.09**，Pedestrian / Cyclist 31.83 / 41.85；确认训练-评估闭环。见 [A10 报告](reports/A10.md)。
+- **W4 — A30 baseline 与 M1**：同配置训练 30 epochs，Car 3D AP_R40 Moderate **69.88**；完成 M1 baseline 验收报告、A_ref/A10/A30 对比图与复现步骤。见 [A30 报告](reports/A30.md)、[M1 baseline](reports/M1_baseline.md)。
+- **W5 — 数据增强单因素消融**：seed 666、30 epochs 下逐项去掉增强；去 gt_sampling 后 Cyclist 55.06→3.24、Car 69.88→57.24，去旋转 Cyclist −12.45，去缩放影响最小；去掉全部几何增强时三类均值 −31.07。单 seed 结论与限制见 [W5 报告](reports/W5_ablation.md)。
+- **W6 — 学习率与训练预算**：对比 LR 0.001 / 0.003 与 30 / 60 epochs；LR 0.001 三类均值 −2.45；60 epochs 的 Car 升至 70.42，但 Cyclist 下降、三类均值 54.13 仍略低于 A30 的 54.46，进入第二 seed 复核。见 [W6 报告](reports/W6_tuning.md)。
+- **W7 — 第二 seed 复核并选定 B**：按预先登记规则复核 seed 2027；e60 两 seed Car 70.42 / 71.35，均值 **70.89**、三类均值 54.98（A30 为 53.33）。最终选定 **B = e60：全增强、LR 0.003、60 epochs、batch size 4、随机初始化**。见 [W7 验证](reports/W7_B_validation.md)、[选择规则](reports/W7_b_protocol.md)。
+- **W8 — 推理验证、可视化与 M2 终稿**：B 两 seed 重载 checkpoint 并完成 val 3769 帧推理；seed 666 的 91,433 个预测无 NaN/Inf；batch 4 端到端平均 **29.88 ms/帧**（RTX 4090，含数据管线；未做 ONNX/TensorRT）。完成 000035 / 000001 BEV 案例、[W8 部署报告](reports/W8_deployment.md)、[M2 终稿](reports/M2.md) 并打 `v1.0` tag。
 
 ## 环境检查
 
