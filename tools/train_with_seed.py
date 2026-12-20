@@ -21,8 +21,9 @@ target_seed = int(os.environ["OPENPCDET_SEED"])
 _original_set_random_seed = common_utils.set_random_seed
 
 
-def _set_random_seed(seed, deterministic=False):
-    return _original_set_random_seed(target_seed, deterministic)
+def _set_random_seed(seed):
+    # OpenPCDet 233f849: set_random_seed(seed) takes a single argument.
+    return _original_set_random_seed(target_seed)
 
 
 common_utils.set_random_seed = _set_random_seed

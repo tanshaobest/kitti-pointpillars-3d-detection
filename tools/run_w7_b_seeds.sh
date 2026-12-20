@@ -25,7 +25,9 @@ python train_with_seed.py \
   --cfg_file cfgs/kitti_models/pointpillar_mini.yaml \
   --batch_size 4 --epochs 30 --workers 4 \
   --extra_tag "$EXTRA_TAG" --ckpt_save_interval 30 --fix_random_seed
-echo "train exit code: $? for A30 seed2027"
+rc=$?
+echo "train exit code: $rc for A30 seed2027"
+if [ "$rc" -ne 0 ] && [ "$rc" -ne 139 ]; then echo "unexpected training exit; stopping W7"; exit "$rc"; fi
 cd "$REPO"
 RESULT="$OP/output/kitti_models/pointpillar_mini/$EXTRA_TAG/eval/eval_with_train/epoch_30/val/result.pkl"
 python -u tools/eval_kitti_from_result.py --tag A30_seed2027 --result "$RESULT"
@@ -37,7 +39,9 @@ python train_with_seed.py \
   --cfg_file cfgs/kitti_models/tuning/tune_lr003_e60.yaml \
   --batch_size 4 --epochs 60 --workers 4 \
   --extra_tag "$EXTRA_TAG" --ckpt_save_interval 30 --fix_random_seed
-echo "train exit code: $? for e60 seed2027"
+rc=$?
+echo "train exit code: $rc for e60 seed2027"
+if [ "$rc" -ne 0 ] && [ "$rc" -ne 139 ]; then echo "unexpected training exit; stopping W7"; exit "$rc"; fi
 cd "$REPO"
 RESULT="$OP/output/kitti_models/tuning/tune_lr003_e60/$EXTRA_TAG/eval/eval_with_train/epoch_60/val/result.pkl"
 python -u tools/eval_kitti_from_result.py --tag e60_seed2027 --result "$RESULT"
