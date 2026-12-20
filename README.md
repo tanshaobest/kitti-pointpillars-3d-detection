@@ -13,6 +13,7 @@
   - [x] W3：930 帧 mini-train 上的 A10（10 epochs，随机初始化）
   - [x] W4：可复现 baseline A30 + M1 报告
   - [x] W5：数据增强单因素消融（单 seed）
+  - [x] W6：学习率与训练预算受控实验（单 seed）
   - [ ] W8：最优配置 B、消融、失败分析（M2）
 - 原则：先跑通闭环，再补原理；数据/权重/输出不入库；所有指标以实测为准。
 
@@ -30,6 +31,7 @@
 - [x] A30：930 帧 mini-train、随机初始化、30 epochs；Car 3D AP_R40 Moderate = **69.88**，见 [A30 报告](reports/A30.md)
 - [x] M1 baseline 验收报告：[`reports/M1_baseline.md`](reports/M1_baseline.md)（含 A_ref/A10/A30 对比图与复现步骤）
 - [x] W5 数据增强消融：结果与限制见 [`reports/W5_ablation.md`](reports/W5_ablation.md)
+- [x] W6 学习率/训练预算：Car 最高为 60 epochs 的 70.42，但三类均值未提升；见 [`reports/W6_tuning.md`](reports/W6_tuning.md)
 
 ## 环境检查
 
@@ -90,6 +92,20 @@ A10 的 Pedestrian / Cyclist 3D AP_R40 Moderate 分别为 31.83 / 41.85。完整
 
 ![W5 数据增强消融](figures/w5_ablation_3d_ap_r40.png)
 
+## W6 学习率与训练预算
+
+| 运行 | 学习率 | epochs | Car | Pedestrian | Cyclist | 三类均值 |
+|---|---:|---:|---:|---:|---:|---:|
+| A30 | 0.003 | 30 | 69.88 | 38.43 | 55.06 | 54.46 |
+| `tune_lr001_e30` | 0.001 | 30 | 69.30 | 33.76 | 52.96 | 52.01 |
+| `tune_lr003_e60` | 0.003 | 60 | **70.42** | 40.49 | 51.48 | 54.13 |
+
+数值为 3D AP_R40 Moderate，KITTI 官方 val 3769 帧。降低学习率全面变差；
+60 epochs 的 Car 小幅提高但 Cyclist 下降、三类均值略降，单 seed 下不能直接宣称改进。
+见 [W6 报告](reports/W6_tuning.md) 与 [指标 JSON](reports/W6_tuning_metrics.json)。
+
+![W6 学习率与训练预算对比](figures/w6_tuning_3d_ap_r40.png)
+
 ## BEV 可视化
 
 ```bash
@@ -122,4 +138,4 @@ reports/     周报与里程碑报告
 figures/     可视化结果
 ```
 
-数据、权重和大文件不进入 Git；W2 环境、数据准备、A_ref、A10、A30、M1 与 W5 已记录。下一步：学习率/损失受控实验与最终 B。
+数据、权重和大文件不进入 Git；W2 环境、数据准备、A_ref、A10、A30、M1、W5 与 W6 已记录。下一步：重复 seed 验证候选 B，并完成 M2 报告。
