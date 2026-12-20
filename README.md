@@ -10,6 +10,7 @@
 - 里程碑：
 - [x] W1：环境、数据读取、BEV 可视化
 - [x] W2：OpenPCDet 云端环境、KITTI 数据准备、A_ref 预训练基线
+- [x] W3：930 帧 mini-train 上的 A10（10 epochs，随机初始化）
 - [ ] W4：可复现 baseline A30（M1）
 - [ ] W8：最优配置 B、消融、失败分析（M2）
 - 原则：先跑通闭环，再补原理；数据/权重/输出不入库；所有指标以实测为准。
@@ -24,6 +25,7 @@
 - [x] W2 云端 GPU 环境：RTX 4090，PyTorch 2.2.2+cu121，CUDA 12.1 / nvcc 12.1.105，spconv 2.3.8；OpenPCDet 0.6.0 编译与 CUDA 算子导入通过，见 [云端环境记录](docs/cloud_setup.md)
 - [x] KITTI 数据：官方 train/val，mini-train 930 帧（seed=42），官方 val 3769 帧；见 [数据卡](docs/data_card.md)
 - [x] A_ref：官方 PointPillars 预训练权重在官方 val 上的实测结果；Car 3D AP_R40 Moderate = **78.42**，见 [A_ref 报告](reports/A_ref.md)
+- [x] A10：930 帧 mini-train、随机初始化、10 epochs；Car 3D AP_R40 Moderate = **61.09**，见 [A10 报告](reports/A10.md)
 
 ## 环境检查
 
@@ -44,6 +46,15 @@ python tools/check_env.py
 | Cyclist | 81.57 | 62.94 | 58.96 |
 
 口径：官方 KITTI val 3769 帧、IoU=0.70、AP_R40；模型为官方 PointPillars 预训练权重（未在 mini-train 上训练）。完整 3D/BEV 表、评估器回退说明和复现命令见 [A_ref 报告](reports/A_ref.md)。
+
+## A10 基线（10 epochs）
+
+| 运行 | 训练数据 | 初始化 | Car 3D AP_R40 Moderate |
+|---|---|---|---:|
+| A_ref | 只评估 | 官方预训练 | 78.42 |
+| **A10** | 930 帧 mini-train × 10 epochs | 随机初始化 | **61.09** |
+
+A10 的 Pedestrian / Cyclist 3D AP_R40 Moderate 分别为 31.83 / 41.85。完整结果见 [A10 报告](reports/A10.md)。A10 只用于确认训练闭环，尚未达到最终 baseline；下一步是 A30（M1）。
 
 ## BEV 可视化
 
@@ -77,4 +88,4 @@ reports/     周报与里程碑报告
 figures/     可视化结果
 ```
 
-数据、权重和大文件不进入 Git；W2 环境、数据准备和 A_ref 已记录。下一步是在 930 帧 mini-train 上训练 baseline（A10 → A30）。
+数据、权重和大文件不进入 Git；W2 环境、数据准备、A_ref 和 A10 已记录。下一步是 930 帧 mini-train 上的 A30 可复现 baseline（M1）。

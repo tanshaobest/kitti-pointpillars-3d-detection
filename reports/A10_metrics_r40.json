@@ -1,0 +1,15 @@
+{
+  "run": "A10",
+  "dataset": "KITTI official val (3769 frames)",
+  "train_split": "mini_train 930 frames, seed=42",
+  "metric": "AP_R40, percent, IoU=0.70",
+  "epochs": 10,
+  "batch_size": 4,
+  "initialization": "random (no pretrained weights)",
+  "Car_3d": {"easy": 74.36, "moderate": 61.09, "hard": 55.55},
+  "Car_bev": {"easy": 92.51, "moderate": 84.41, "hard": 79.78},
+  "Pedestrian_3d": {"easy": 34.62, "moderate": 31.83, "hard": 29.38},
+  "Pedestrian_bev": {"easy": 42.60, "moderate": 39.36, "hard": 37.24},
+  "Cyclist_3d": {"easy": 60.27, "moderate": 41.85, "hard": 38.45},
+  "Cyclist_bev": {"easy": 64.74, "moderate": 46.13, "hard": 42.88}
+}
