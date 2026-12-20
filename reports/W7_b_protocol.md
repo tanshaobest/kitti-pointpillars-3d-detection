@@ -23,3 +23,5 @@ seed 666 已有结果保留；最终每个候选报告两个 seed 的 Car / Pede
 4. 若结果变异很大，不追加挑 seed；只如实报告两个 seed，并把限制写进 M2。
 
 该文件在 seed 2027 训练启动前提交；出结果后只新增结果与判断，不改规则。
+
+结果与最终判定见 [`reports/W7_B_validation.md`](W7_B_validation.md)（未修改以上规则）。

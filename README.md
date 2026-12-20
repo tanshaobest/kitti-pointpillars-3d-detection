@@ -14,6 +14,7 @@
   - [x] W4：可复现 baseline A30 + M1 报告
   - [x] W5：数据增强单因素消融（单 seed）
   - [x] W6：学习率与训练预算受控实验（单 seed）
+  - [x] W7：第二 seed 复核并选定最终配置 B
   - [ ] W8：最优配置 B、消融、失败分析（M2）
 - 原则：先跑通闭环，再补原理；数据/权重/输出不入库；所有指标以实测为准。
 
@@ -32,6 +33,7 @@
 - [x] M1 baseline 验收报告：[`reports/M1_baseline.md`](reports/M1_baseline.md)（含 A_ref/A10/A30 对比图与复现步骤）
 - [x] W5 数据增强消融：结果与限制见 [`reports/W5_ablation.md`](reports/W5_ablation.md)
 - [x] W6 学习率/训练预算：Car 最高为 60 epochs 的 70.42，但三类均值未提升；见 [`reports/W6_tuning.md`](reports/W6_tuning.md)
+- [x] W7 复核：B 选定为 60 epochs 全增强；两 seed Car 70.42 / 71.35，均值 **70.89**；见 [`reports/W7_B_validation.md`](reports/W7_B_validation.md)
 
 ## 环境检查
 
@@ -106,6 +108,22 @@ A10 的 Pedestrian / Cyclist 3D AP_R40 Moderate 分别为 31.83 / 41.85。完整
 
 ![W6 学习率与训练预算对比](figures/w6_tuning_3d_ap_r40.png)
 
+## W7 最终 B：seed 2027 复核
+
+| 候选 | seed 666 Car / Ped / Cyc | seed 2027 Car / Ped / Cyc | 两 seed 均值（3D Moderate） |
+|---|---|---|---:|
+| A30-30ep | 69.88 / 38.43 / 55.06 | 69.52 / 36.51 / 50.56 | 69.70 / 37.47 / 52.81 |
+| **B = e60-60ep** | 70.42 / 40.49 / 51.48 | 71.35 / 39.88 / 56.22 | **70.89 / 40.19 / 53.85** |
+
+按运行前登记的规则（Car 两 seed 均值至少高 0.50 且三类均值不降），选定
+**B = e60：全增强、LR 0.003、60 epochs、batch size 4，随机初始化**；
+对应 [`configs/B_final.yaml`](configs/B_final.yaml)。
+主指标 **Car 3D AP_R40 Moderate = 70.89（两 seed 均值）**，三类均值 54.98。
+完整数值与限制见 [`reports/W7_B_validation.md`](reports/W7_B_validation.md)，
+过程稿见 [`reports/M2_draft.md`](reports/M2_draft.md)。
+
+![W7 两个候选的双 seed 对比](figures/w7_b_seed_comparison.png)
+
 ## BEV 可视化
 
 ```bash
@@ -138,4 +156,4 @@ reports/     周报与里程碑报告
 figures/     可视化结果
 ```
 
-数据、权重和大文件不进入 Git；W2 环境、数据准备、A_ref、A10、A30、M1、W5 与 W6 已记录。下一步：重复 seed 验证候选 B，并完成 M2 报告。
+数据、权重和大文件不进入 Git；W2–W7 已记录。下一步：W8 收尾（延迟/部署验证、可视化、问答与 M2 终稿、repo tag v1.0）。
